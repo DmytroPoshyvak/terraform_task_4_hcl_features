@@ -77,7 +77,7 @@ resource "azurerm_network_interface" "main" {
 resource "azurerm_virtual_machine" "main" {
   count = 3
 
-  name = "${var.prefix}-vm-${count.index + 1}"
+  name                  = "${var.prefix}-vm-${count.index + 1}"
   location              = azurerm_resource_group.example.location
   resource_group_name   = azurerm_resource_group.example.name
   network_interface_ids = [azurerm_network_interface.main[local.nic_names[count.index]].id]
@@ -134,3 +134,4 @@ resource "azurerm_network_security_group" "example" {
     }
   }
 }
+
